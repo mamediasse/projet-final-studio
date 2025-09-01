@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deezer Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>Deezer Music Player</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Rechercher des artistes, albums ou titres...">
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Results -->
+            <section class="search-results" id="searchResults">
+                <div class="results-header">
+                    <h2>Résultats de recherche</h2>
+                    <span class="results-count" id="resultsCount"></span>
+                </div>
+                <div class="tracks-grid" id="tracksGrid">
+                    <!-- Les résultats seront affichés ici -->
+                </div>
+            </section>
+
+            <!-- Featured Content -->
+            <section class="featured-content" id="featuredContent">
+                <div class="welcome-message">
+                    <i class="fas fa-headphones"></i>
+                    <h2>Bienvenue sur Deezer Music Player</h2>
+                    <p>Recherchez vos artistes, albums et titres préférés</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Player Controls -->
+        <div class="player-container" id="playerContainer">
+            <div class="player-info">
+                <div class="track-image">
+                    <img id="currentTrackImage" src="" alt="Album cover">
+                </div>
+                <div class="track-details">
+                    <div class="track-title" id="currentTrackTitle">Aucun titre sélectionné</div>
+                    <div class="track-artist" id="currentTrackArtist">-</div>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <button class="control-btn" id="prevBtn">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play-pause-btn" id="playPauseBtn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn" id="nextBtn">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+
+            <div class="player-progress">
+                <span class="time-current" id="currentTime">0:00</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-handle" id="progressHandle"></div>
+                </div>
+                <span class="time-total" id="totalTime">0:00</span>
+            </div>
+
+            <div class="player-volume">
+                <i class="fas fa-volume-up"></i>
+                <div class="volume-bar">
+                    <div class="volume-fill" id="volumeFill"></div>
+                    <div class="volume-handle" id="volumeHandle"></div>
+                </div>
+            </div>
+
+            <audio id="audioPlayer" preload="metadata"></audio>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Chargement...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
